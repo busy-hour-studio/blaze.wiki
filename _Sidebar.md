@@ -1,3 +1,5 @@
-1. [Home](https://github.com/Busy-Hour-Studio/blaze/wiki)
-1. [Project Structure](https://github.com/Busy-Hour-Studio/blaze/wiki/Project-Structure)
-1. [Getting Started](https://github.com/Busy-Hour-Studio/blaze/wiki/Getting-Started)
+- [Home](https://github.com/Busy-Hour-Studio/blaze/wiki)
+- [Project Structure](https://github.com/Busy-Hour-Studio/blaze/wiki/Project-Structure)
+- [Getting Started](https://github.com/Busy-Hour-Studio/blaze/wiki/Getting-Started)
+- [Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
+- [Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
