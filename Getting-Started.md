@@ -174,5 +174,3 @@ const service: Service = {
 
 export default service;
 ```
-
-Keep in mind that the `event` name will be the same as the key in the `events` object. We are planning to make the `event` has it's own customisation such as `name`, `prefix`, and `version` in the future.
