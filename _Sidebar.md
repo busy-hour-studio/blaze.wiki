@@ -3,3 +3,4 @@
 - [Getting Started](https://github.com/Busy-Hour-Studio/blaze/wiki/Getting-Started)
 - [Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
 - [Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
+- [FAQ](https://github.com/Busy-Hour-Studio/blaze/wiki/FAQ)
