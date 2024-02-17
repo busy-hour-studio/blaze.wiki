@@ -143,7 +143,7 @@ export default service;
 
 <h2 id="event">How To Create My Own Event?</h2>
 
-To create your own event, you can start by adding a function to the `events` property of your service definition or you can create an `event` outside of the service definition. The implementation of the `event` will be the same as the `action` function except the type that you need to import is `ServiceEventHandler` instead of `Action`.
+To create your own event, you can start by adding a function to the `events` property of your service definition or you can create an `event` outside of the service definition. The implementation of the `event` will be the same as the `action` function except the type that you need to import is `Event` instead of `Action`.
 
 
 ```ts
