@@ -40,7 +40,7 @@ bun add @busy-hour/blaze
 
 <h2 id="service">How To Create My Own Service?</h2>
 
-In Blaze, there are two listeners can be created in your service. The first one is `actions` and the second one is `events`. The `actions` listener can be used to contains all the `action` that can happen when a user do a `REST API` call or when there is a communication between services. The `events` listeners can be used to contains an `event` that can be trigger when there is an `action` that happens in the `actions` listener or when there is another `event` that are running. Event are meant to be a "fire and forget" type of event.
+In Blaze, there are two listeners can be created in your service. The first one is `actions` and the second one is `events`. The `actions` listener can be used to contains all the `action` that can happen when a user do a `REST API` call or when there is a communication between services. The `events` listeners can be used to contains an `event` that can be trigger when there is an `action` that happens in the `actions` listener or when there is another `event` that are running. Event are meant to be a "fire and forget" type of event and do not return any value.
 
 To create your own service, you can start by importing the `Service` interface from the `@busy-hour/blaze` package.
 
