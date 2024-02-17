@@ -1,0 +1,178 @@
+<h1 align='center'>🔥 Blaze</h1>
+<div align='center'>
+An event driven framework for 🔥 Hono.js
+</div>
+
+<h2 id="table">Table of Contents</h2>
+
+- <a href="#install">How To Add Blaze To My Project?</a>
+- <a href="#service">How To Create My Own Service?</a>
+- <a href="#action">How To Create My Own Action?</a>
+- <a href="#event">How To Create My Own Event?</a>
+
+<h2 id="install">How To Add Blaze To My Project?</h2>
+
+To gets started with Blaze, you need to add `@busy-hour/blaze` to your project dependencies. To add it to your project, run the following command:
+
+- NPM
+
+```bash
+npm i @busy-hour/blaze
+```
+
+- Yarn
+
+```bash
+yarn add @busy-hour/blaze
+```
+
+- PNPM
+
+```bash
+pnpm i @busy-hour/blaze
+```
+
+- Bun
+
+```bash
+bun add @busy-hour/blaze
+```
+
+<h2 id="service">How To Create My Own Service?</h2>
+
+In Blaze, there are two listeners can be created in your service. The first one is `actions` and the second one is `events`. The `actions` listener can be used to contains all the `action` that can happen when a user do a `REST API` call or when there is a communication between services. The `events` listeners can be used to contains an `event` that can be trigger when there is an `action` that happens in the `actions` listener or when there is another `event` that are running. Event are meant to be a "fire and forget" type of event.
+
+To create your own service, you can start by importing the `Service` interface from the `@busy-hour/blaze` package.
+
+```ts title="user.ts"
+import type { Service } from "@busy-hour/blaze";
+
+const service: Service = {
+  actions: {
+    // ...
+  },
+  events: {
+    // ...
+  },
+};
+
+export default service;
+```
+
+Please keep in mind that inside a service, you also can add an `onCreated`, `onStarted` and `onStopped` listener which will be run when the service is created, started or stopped.
+
+In-case of you want to use custom name, prefixes, or versioning for your service, you can add the `name`, `prefix`, and `version` property to your service definition.
+
+
+```ts title="user.ts"
+import type { Service } from "@busy-hour/blaze";
+
+const service: Service = {
+  version: 2, // will add v2 at the start of the name of the service, `v2.` for BlazeContext call and `v2/` for REST API
+  prefix: 'api', // will add api at the start of the name of the service, `api.` for BlazeContext call and `api/` for REST API
+  name: 'users', // will add users at the end of the name of the service
+  actions: {
+    // ...
+  },
+  events: {
+    // ...
+  },
+};
+
+export default service;
+```
+
+From the example above, you just create service for `users` service with version `2` and prefix `api`. When you make an action call, the name of the action will be `v2.api.users.some-action`. When the user make a REST API call, the URL will be `/v2/api/users/some-action`.
+
+<h2 id="action">How To Create My Own Action?</h2>
+
+To create your own action, you can start by adding a function to the `actions` property of your service definition or you can create an `action` outside of the service definition.
+
+```ts title="user.ts"
+import type { Service } from "@busy-hour/blaze";
+
+
+const service: Service = {
+  actions: {
+    // Create user Action
+    create(ctx) {
+      REST: 'POST /',
+      async handler(ctx) {
+        // Do something about user request
+      }
+    }
+  },
+  events: {
+    // ...
+  },
+};
+
+export default service;
+```
+
+```ts
+// user.create.ts
+
+import type { Action } from "@busy-hour/blaze";
+
+const createUser: Action = {
+  rest: 'POST /',
+  async handler(ctx) {
+    // Do something about user request
+  }
+}
+
+export default createUser;
+
+// user.ts
+import type { Service } from "@busy-hour/blaze";
+import createUser from './user.create'
+
+const service: Service = {
+  actions: {
+    // Create user Action
+    create: createUser
+  },
+  events: {
+    // ...
+  },
+};
+
+export default service;
+```
+
+<h2 id="event">How To Create My Own Event?</h2>
+
+To create your own event, you can start by adding a function to the `events` property of your service definition or you can create an `event` outside of the service definition. The implementation of the `event` will be the same as the `action` function except the type that you need to import is `ServiceEventHandler` instead of `Action`.
+
+
+```ts
+// user.log.event.ts
+
+import type { ServiceEventHandler } from "@busy-hour/blaze";
+
+const logUserCreation: ServiceEventHandler = {
+  async handler(ctx) {
+    // Do something about user request
+  }
+}
+
+export default logUserCreation;
+
+// user.ts
+import type { Service } from "@busy-hour/blaze";
+import createUser from './user.log.event'
+
+const service: Service = {
+  actions: {
+    // ...
+  },
+  events: {
+    logUserCreation
+  },
+};
+
+export default service;
+```
+
+Keep in mind that the `event` name will be the same as the key in the `events` object. We are planning to make the `event` has it's own customisation such as `name`, `prefix`, and `version` in the future.
