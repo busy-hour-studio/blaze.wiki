@@ -10,7 +10,7 @@ An event driven framework for 🔥 Hono.js
 - <a href="#how-to-set">How To Set Request Body, Params, and Header In a Call or Event?</a>
 - <a href="#why-params-body">Why There Is Body and Params In The Context?</a>
 
-<h2 id=how-to-call">How To Make a Call Between Action/Event?</h2>
+<h2 id="how-to-call">How To Make a Call Between Action/Event?</h2>
 
 To make a call between action/events, you can use the `call` functions to call an action or the `event` functions that to call an event that the `BlazeContext` provide.
 
@@ -24,7 +24,7 @@ async handler(ctx) {
 
 ```
 
-<h2 id=how-to-diff">How To Differentiate a Call Is a REST or Not?</h2>
+<h2 id="how-to-diff">How To Differentiate a Call Is a REST or Not?</h2>
 
 To differentiate a Context call or a REST, you can use the `isRest` property that `BlazeContext` provide.
 
@@ -38,7 +38,7 @@ async handler(ctx) {
 
 ```
 
-<h2 id=how-to-set">How To Set Request Body, Params, and Header In a Call or Event?</h2>
+<h2 id="how-to-set">How To Set Request Body, Params, and Header In a Call or Event?</h2>
 
 To set a request body, params, and header into the `BlazeContext` call or event, you just need to pass the body, params, and header with the specific order in the call/event functions.
 
