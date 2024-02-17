@@ -142,10 +142,15 @@ const createUser: Action = {
       // Do some validation
     }
   },
-  async handler(ctx) {
+  async handler(ctx, resp) {
     // Do something about user request
+
+    // return the modified response or return a new data instead
+    return resp;
   }
 };
 
 export default createUser;
 ```
+
+Keep in mind that an `after hooks` expect you to return a data, it can be the exact same data (using the `resp` from the params`) or totally different new data.
