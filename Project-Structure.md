@@ -58,13 +58,15 @@ Please keep in mind that when you want to load the service, you just need to pas
 
 ```ts
 import path from 'node:path'
-import { initializeServices } from '@busy-hour/blaze`
+import { initializeServices, Blaze } from '@busy-hour/blaze`
 
-const rootPath = path.resolve(__dirname, '..');
-const servicePath = path.resolve(rootPath, 'test/services');
+const router = new Blaze()
+
+const rootPath = path.resolve(__dirname, '..')
+const servicePath = path.resolve(rootPath, 'test/services')
 
 initializeServices({
- app: router, // The hono instance
+ app: router, // The Blaze instance
  path: servicePath, // The path of the service that need to be loaded
 })
 ```
