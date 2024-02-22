@@ -9,6 +9,7 @@ An event driven framework for 🔥 Hono.js
 - <a href="#service">How To Create My Own Service?</a>
 - <a href="#action">How To Create My Own Action?</a>
 - <a href="#event">How To Create My Own Event?</a>
+- <a href="#start">How To Start My Backend Server?</a>
 
 <h2 id="install">How To Add Blaze To My Project?</h2>
 
@@ -142,8 +143,8 @@ export default service;
 ```
 
 Read more:
-[Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
-[Type Safe Action](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe#action)
+- [Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
+- [Type Safe Action](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe#action)
 
 <h2 id="event">How To Create My Own Event?</h2>
 
@@ -178,5 +179,64 @@ export default service;
 ```
 
 Read more:
-[Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
-[Type Safe Event](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe#event)
+- [Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
+- [Type Safe Event](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe#event)
+
+<h2 id="start">How To Start My Backend Server?</h2>
+
+To start your own backend server, you can start it by importing `Blaze` and `initializeServices` from `@busy-hour/blaze`.
+
+```ts
+import { Blaze, initializeServices } from '@busy-hour/blaze'
+```
+
+After you import `Blaze` and `initializeServices`, you can continue by creating the `Blaze` instance.
+
+```ts
+const router = new Blaze()
+```
+
+After `Blaze` instance are created, now you can load your services by using `initializeServices` and passing the `Blaze` instance as the app property and your services directory path as the path property.
+
+```ts
+initializeServices({
+  app: router,
+  path: path.resolve('./services')
+})
+```
+
+To start the backend server, it will be the same way as you start your `hono` backend server.
+
+```ts
+// If you using Node
+import { serve } from '@hono/node-server'
+
+serve({
+  port: 3000,
+  fetch: router.fetch
+})
+
+// Or if you use Bun
+
+export default router
+```
+
+In the end, your code to load and start the server should be like this:
+
+```ts
+import path from 'node:path'
+import { Blaze, initializeServices } from '@busy-hour/blaze'
+import { serve } from '@hono/node-server'
+
+const router = new Blaze({})
+
+initializeServices({
+  app: router,
+  path: path.resolve('./services')
+})
+
+serve({
+  port: 3000,
+  fetch: router.fetch
+})
+```
