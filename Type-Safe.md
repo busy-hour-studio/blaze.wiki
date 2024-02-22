@@ -46,7 +46,7 @@ const createUser = BlazeCreator.action({
 })
 ```
 
-In case you feel like some of the `hooks`, `validator`, and `openapi` object can be reuse for another action, you can create them separately by using `BlazeCreator.hooks`, `BlazeCreator.validator`, and `BlazeCreator.openapi` function.
+In case you feel like some of the `hooks`, `validator`, and `openapi` object can be reuse for another action, you can create them separately by using `BlazeCreator.hook`, `BlazeCreator.validator`, and `BlazeCreator.openapi` function.
 
 ```ts
 
@@ -60,12 +60,12 @@ const userValidator = BlazeCreator.action.validator({
   // Must be a `zod` object from `@busy-hour/blaze`
 })
 
-const userCreateAfterHook = BlazeCreator.action.hooks.after((ctx, res) => { // You can add the type for `res` in case you don't want it to be `unknown`
+const userCreateAfterHook = BlazeCreator.action.hook.after((ctx, res) => { // You can add the type for `res` in case you don't want it to be `unknown`
   // Do something
   return res // make sure to return something
 })
 
-const userCreatedBeforeHook = BlazeCreator.action.hooks.before((ctx) => {
+const userCreatedBeforeHook = BlazeCreator.action.hook.before((ctx) => {
   // Do something
 })
 
