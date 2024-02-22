@@ -5,10 +5,15 @@ An event driven framework for 🔥 Hono.js
 
 <h2 id="table">Table of Contents</h2>
 
+- <a href="how-to-start">How To Start My Backend Server?</a>
 - <a href="#how-to-call">How To Make a Call Between Action/Event?</a>
 - <a href="#how-to-diff">How To Differentiate a Call Is a REST or Not?</a>
 - <a href="#how-to-set">How To Set Request Body, Params, and Header In a Call or Event?</a>
 - <a href="#why-params-body">Why There Is Body and Params In The Context?</a>
+
+<h2 id="how-to-start">How To Start My Backend Server?</h2>
+
+To start your backend server, you can read more the detail in our [Getting Started#How To Start My Backend Sever](https://github.com/Busy-Hour-Studio/blaze/wiki/Getting-Started#start).
 
 <h2 id="how-to-call">How To Make a Call Between Action/Event?</h2>
 
