@@ -48,14 +48,14 @@ To create your own service, you can start by importing the `Service` interface f
 ```ts title="user.ts"
 import type { Service } from "@busy-hour/blaze";
 
-const service: Service = {
+const service = {
   actions: {
     // ...
   },
   events: {
     // ...
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
@@ -68,7 +68,7 @@ In-case of you want to use custom name, prefixes, or versioning for your service
 ```ts title="user.ts"
 import type { Service } from "@busy-hour/blaze";
 
-const service: Service = {
+const service = {
   version: 2, // will add v2 at the start of the name of the service, `v2.` for BlazeContext call and `v2/` for REST API
   prefix: 'api', // will add api at the start of the name of the service, `api.` for BlazeContext call and `api/` for REST API
   name: 'users', // will add users at the end of the name of the service
@@ -78,7 +78,7 @@ const service: Service = {
   events: {
     // ...
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
@@ -92,11 +92,10 @@ To create your own action, you can start by adding a function to the `actions` p
 ```ts title="user.ts"
 import type { Service } from "@busy-hour/blaze";
 
-
-const service: Service = {
+const service = {
   actions: {
     // Create user Action
-    create(ctx) {
+    create: {
       REST: 'POST /',
       async handler(ctx) {
         // Do something about user request
@@ -106,7 +105,7 @@ const service: Service = {
   events: {
     // ...
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
@@ -116,12 +115,12 @@ export default service;
 
 import type { Action } from "@busy-hour/blaze";
 
-const createUser: Action = {
+const createUser = {
   rest: 'POST /',
   async handler(ctx) {
     // Do something about user request
   }
-}
+} satisfies Action;
 
 export default createUser;
 
@@ -129,7 +128,7 @@ export default createUser;
 import type { Service } from "@busy-hour/blaze";
 import createUser from './user.create'
 
-const service: Service = {
+const service = {
   actions: {
     // Create user Action
     create: createUser
@@ -137,7 +136,7 @@ const service: Service = {
   events: {
     // ...
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
@@ -156,24 +155,24 @@ To create your own event, you can start by adding a function to the `events` pro
 
 import type { Event } from "@busy-hour/blaze";
 
-const logUserCreation: Event = async (ctx) => {
+const logUserCreation = {
+  async handler(ctx) {
     // Do something about user request
   }
-
-export default logUserCreation;
+} satisfies Event;
 
 // user.ts
 import type { Service } from "@busy-hour/blaze";
 import logUserCreation from './user.log.event'
 
-const service: Service = {
+const service = {
   actions: {
     // ...
   },
   events: {
     logUserCreation
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
