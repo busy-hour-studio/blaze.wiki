@@ -59,7 +59,7 @@ export default createUser;
 import type { Service } from "@busy-hour/blaze";
 import createUser from './user.create'
 
-const service: Service = {
+const service = {
   actions: {
     // Create user Action
     create: createUser
@@ -67,7 +67,7 @@ const service: Service = {
   events: {
     // ...
   },
-};
+} as const satisfies Service; // use as const here for type safety context call/emit/event reason
 
 export default service;
 ```
@@ -81,7 +81,7 @@ To create your own `before hooks`, you can start by adding an `before` function 
 ```ts title='create.user.ts'
 import type { Action } from "@busy-hour/blaze";
 
-const createUser: Action = {
+const createUser = {
   rest: 'POST /',
   hooks: {
     before(ctx) {
@@ -91,7 +91,7 @@ const createUser: Action = {
   async handler(ctx) {
     // Do something about user request
   }
-}
+} satisfies Action;
 
 export default createUser;
 ```
@@ -103,19 +103,19 @@ If you need to do multiple validations that need to be done one after the other,
 
 import type { BeforeHookHandler } from '@busy-hour/blaze';
 
-export const validateUserEmail: BeforeHookHandler = (ctx) => {
+export const validateUserEmail = (ctx) => {
   // Do some validation on the user email
-};
+} satisfies BeforeHookHandler;
 
-export const validateUserPassword: BeforeHookHandler = (ctx) => {
+export const validateUserPassword = (ctx) => {
   // Do some validation on the user password
-};
+} satisfies BeforeHookHandler;
 
 // create.user.ts
 import type { Action } from "@busy-hour/blaze";
 import { validateUserEmail, validateUserPassword } from './validation.user';
 
-const createUser: Action = {
+const createUser = {
   rest: 'POST /',
   hooks: {
     before: [validateUserEmail, validateUserPassword],
@@ -123,7 +123,7 @@ const createUser: Action = {
   async handler(ctx) {
     // Do something about user request
   }
-};
+} satisfies Action;
 
 export default createUser;
 ```
@@ -135,7 +135,7 @@ In Blaze Action, there is a property named as `hooks` that could contain two typ
 ```ts title='create.user.ts'
 import type { Action } from "@busy-hour/blaze";
 
-const createUser: Action = {
+const createUser = {
   rest: 'POST /',
   hooks: {
     after(ctx) {
@@ -148,7 +148,7 @@ const createUser: Action = {
     // return the modified response or return a new data instead
     return resp;
   }
-};
+} satisfies Action;
 
 export default createUser;
 ```
