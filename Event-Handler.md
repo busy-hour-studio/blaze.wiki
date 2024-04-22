@@ -21,9 +21,11 @@ To create your own event, you can start by adding a function to the `events` pro
 
 import type { Event } from "@busy-hour/blaze";
 
-const logUserCreation: Event = async (ctx) => {
+const logUserCreation = {
+  async handler(ctx) {
     // Do something about user request
   }
+} satisfies Event;
 
 export default logUserCreation;
 
@@ -31,14 +33,14 @@ export default logUserCreation;
 import type { Service } from "@busy-hour/blaze";
 import logUserCreation from './user.log.event'
 
-const service: Service = {
+const service = {
   actions: {
     // ...
   },
   events: {
     logUserCreation
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
