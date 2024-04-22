@@ -23,7 +23,7 @@ To create your own action, you can start by adding a function to the `actions` p
 import type { Service } from "@busy-hour/blaze";
 
 
-const service: Service = {
+const service = {
   actions: {
     // Create user Action
     create(ctx) {
@@ -36,7 +36,7 @@ const service: Service = {
   events: {
     // ...
   },
-};
+} as const satisfies Service;
 
 export default service;
 ```
@@ -46,12 +46,12 @@ export default service;
 
 import type { Action } from "@busy-hour/blaze";
 
-const createUser: Action = {
+const createUser = {
   rest: 'POST /',
   async handler(ctx) {
     // Do something about user request
   }
-}
+} satisfies Action;
 
 export default createUser;
 
@@ -67,7 +67,7 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service; // use as const here for type safety context call/emit/event reason
+} as const satisfies Service;
 
 export default service;
 ```
