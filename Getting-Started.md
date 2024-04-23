@@ -183,59 +183,81 @@ Read more:
 
 <h2 id="start">How To Start My Backend Server?</h2>
 
-To start your own backend server, you can start it by importing `Blaze` and `initializeServices` from `@busy-hour/blaze`.
+To start your own backend server, you can start it by importing `Blaze` from `@busy-hour/blaze`.
 
 ```ts
-import { Blaze, initializeServices } from '@busy-hour/blaze'
+import { Blaze } from '@busy-hour/blaze'
 ```
 
-After you import `Blaze` and `initializeServices`, you can continue by creating the `Blaze` instance.
+After you import `Blaze`, you can continue by creating the `Blaze` instance.
 
 ```ts
 const router = new Blaze()
 ```
 
-After `Blaze` instance are created, now you can load your services by using `initializeServices` and passing the `Blaze` instance as the app property and your services directory path as the path property.
+After `Blaze` instance are created, now you can load your services by using `load` function and pass the `path` of the your services in the path property.
 
 ```ts
-initializeServices({
-  app: router,
+router.load({
   path: path.resolve('./services')
 })
 ```
 
-To start the backend server, it will be the same way as you start your `hono` backend server.
+You can also pass `autoStart: true` when loading your services so it will trigger the `onStart` service event automatically.
+
+```ts
+router.load({
+  autoStart: true,
+  path: path.resolve('./services')
+})
+```
+
+
+To start the backend server, you must install `@hono/node-server` first if you are using `Blaze` on Node.js then call the `serve` function from the `Blaze` instance.
 
 ```ts
 // If you using Node
-import { serve } from '@hono/node-server'
 
-serve({
-  port: 3000,
-  fetch: router.fetch
-})
+// The second param only available on node
+router.serve(3000, (info) => {
+  console.log(info)
+)
 
 // Or if you use Bun
 
-export default router
+export default router.serve(3000)
 ```
 
 In the end, your code to load and start the server should be like this:
 
 ```ts
 import path from 'node:path'
-import { Blaze, initializeServices } from '@busy-hour/blaze'
-import { serve } from '@hono/node-server'
+import { Blaze } from '@busy-hour/blaze'
 
 const router = new Blaze({})
 
-initializeServices({
-  app: router,
+router.load({
+  autoStart: true,
   path: path.resolve('./services')
 })
 
-serve({
-  port: 3000,
-  fetch: router.fetch
+router.serve(3000, (info) => {
+  console.log(info)
+)
+```
+
+If you want to load your services immediately on `Blaze` instance creation, you can pass `autoStart` and `path` property to the constructor.
+
+```ts
+import path from 'node:path'
+import { Blaze } from '@busy-hour/blaze'
+
+const router = new Blaze({
+  autoStart: true,
+  path: path.resolve('./services')
 })
+
+router.serve(3000, (info) => {
+  console.log(info)
+)
 ```
