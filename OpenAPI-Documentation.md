@@ -5,12 +5,17 @@ An event driven framework for 🔥 Hono.js
 
 <h2 id="table">Table of Contents</h2>
 
+- <a href="#started">Getting Started</a>
 - <a href="#create">How To Validate Action/REST API Call Automatically?</a>
 - <a href="#openapi">How To Create OpenAPI Spec Of The REST API?</a>
 
+<h2 id="started">Getting Started</h2>
+
+`Blaze` by design support auto validation on every action call/REST API call. From version `3.0.0`, you need to install `@asteasolutions/zod-to-openapi` (`npm i @asteasolutions/zod-to-openapi`) to make the auto doc OpenAPI Spec works.
+
 <h2 id="create">How To Validate Action/REST API Call Automatically?</h2>
 
-Starting from version `1.0.0`, `Blaze` by design support auto validation on every action call/REST API call. To get started for creating the validation, you can use `BlazeCreator.action.validator`/`BlazeCreator.event.validator` functions or use the `satisfies ActionValidator` keyword.
+To create validator for your Action/REST API Call, you can create by using `BlazeCreator.action.validator`/`BlazeCreator.event.validator` functions or use the `satisfies ActionValidator` keyword.
 
 ```ts
 import { z, Action, ActionValidator } from '@busy-hour/blaze';
