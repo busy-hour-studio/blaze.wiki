@@ -3,6 +3,6 @@
 - [Getting Started](https://github.com/Busy-Hour-Studio/blaze/wiki/Getting-Started)
 - [Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
 - [Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
-- [OpenAPI Documentation](https://github.com/Busy-Hour-Studio/blaze/wiki/Auto-API-Doc)
+- [OpenAPI Documentation](https://github.com/Busy-Hour-Studio/blaze/wiki/OpenAPI-Documentation)
 - [Type Safe](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe)
 - [FAQ](https://github.com/Busy-Hour-Studio/blaze/wiki/FAQ)
