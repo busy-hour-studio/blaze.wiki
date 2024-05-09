@@ -20,10 +20,9 @@ Action is an `action` need to be exectued that can happen when a user do a `REST
 To create your own action, you can start by adding a function to the `actions` property of your service definition or you can create an `action` outside of the service definition.
 
 ```ts title="user.ts"
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // Create user Action
     create(ctx) {
@@ -36,30 +35,29 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
 
 ```ts
 // user.create.ts
+import { BlazeCreator } from "@busy-hour/blaze";
 
-import type { Action } from "@busy-hour/blaze";
-
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 
 // user.ts
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 import createUser from './user.create'
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // Create user Action
     create: createUser
@@ -67,7 +65,7 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
@@ -79,9 +77,9 @@ In Blaze Action, there is a property named as `hooks` that could contain two typ
 To create your own `before hooks`, you can start by adding an `before` function in the `hooks` property of your action.
 
 ```ts title='create.user.ts'
-import type { Action } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   hooks: {
     before(ctx) {
@@ -91,7 +89,7 @@ const createUser = {
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 ```
@@ -101,21 +99,21 @@ If you need to do multiple validations that need to be done one after the other,
 ```ts title='create.user.ts'
 // validation.user.ts
 
-import type { BeforeHookHandler } from '@busy-hour/blaze';
+import { BlazeCreator } from '@busy-hour/blaze';
 
-export const validateUserEmail = (ctx) => {
+export const validateUserEmail = BlazeCreator.action.hook.before((ctx) => {
   // Do some validation on the user email
-} satisfies BeforeHookHandler;
+});
 
-export const validateUserPassword = (ctx) => {
+export const validateUserPassword = BlazeCreator.action.hook.before((ctx) => {
   // Do some validation on the user password
-} satisfies BeforeHookHandler;
+});
 
 // create.user.ts
-import type { Action } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 import { validateUserEmail, validateUserPassword } from './validation.user';
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   hooks: {
     before: [validateUserEmail, validateUserPassword],
@@ -123,7 +121,7 @@ const createUser = {
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 ```
@@ -133,9 +131,9 @@ export default createUser;
 In Blaze Action, there is a property named as `hooks` that could contain two types of hooks, `before` and `after` hooks. To modified the response after an action is executed, we recommend doing it inside the `after` hooks. Just like the `before hooks`, `after hooks` can accept a function or an array of functions.
 
 ```ts title='create.user.ts'
-import type { Action } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   hooks: {
     after(ctx) {
@@ -148,7 +146,7 @@ const createUser = {
     // return the modified response or return a new data instead
     return resp;
   }
-} satisfies Action;
+});
 
 export default createUser;
 ```
