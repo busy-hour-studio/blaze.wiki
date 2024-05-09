@@ -16,17 +16,16 @@ In [Busy Hour](https://busyhour.id) we really love TypeScript and make sure our 
 
 <h2 id="action">How To Create a Type Safe Action?</h2>
 
-To create a Type Safe Action, you can start by importing `Action` and zod from `@busy-hour/blaze`.
+To create a Type Safe Action, you can start by importing `Action` or `BlazeCreator` and zod from `@busy-hour/blaze`.
 
 ```ts
-import { Action, z } from '@busy-hour/blaze'
-
+import { BlazeCreator, z } from '@busy-hour/blaze'
 ```
 
 After you import `BlazeCreator`, you can start creating your own type safe action by using the `satisfies Action` keyword and pass the properties that you need.
 
 ```ts
-const createUser = {
+const createUser = BlazeCreator.action({
   openapi: {
     // Add this to auto start documenting your REST API OpenAPI
     // The `body` are only to define the type of allowed user payload
@@ -44,32 +43,30 @@ const createUser = {
   async handler(ctx) {
     // Do something
   }
-} satisfies Action
+})
 ```
 
 In case you feel like some need of the `hooks`, `validator`, and `openapi` object can be reuse for another action, you can create them separately by using the same method of creating the action by importing `AcceptedBeforeHook`, `AcceptedAfterHook`, `ActionValidator`, and `ActionOpenAPI`.
 
 ```ts
-
-const userOpenapi = {
+const userOpenapi = BlazeCreator.action.openapi({
   type: 'application/json',
   required: true,
-} satisfies ActionOpenAPI
+})
 
-const userValidator = {
+const userValidator = BlazeCreator.action.validator({
   // Add this to auto validate your Internal API call through context API
   // Must be a `zod` object from `@busy-hour/blaze`
-} satisfies ActionValidator
+})
 
-const userCreateAfterHook = (ctx, res) => { // You can add the type for `res` in case you don't want it to be `unknown`
+const userCreateAfterHook = BlazeCreator.action.hook.after((ctx, res) => { // You can add the type for `res` in case you don't want it to be `unknown`
   // Do something
   return res // make sure to return something
-} satisfies AcceptedAfterHook
+})
 
-const userCreatedBeforeHook = (ctx) => {
+const userCreatedBeforeHook = BlazeCreator.action.hook.before((ctx) => {
   // Do something
-} satisfies AcceptedBeforeHook
-
+})
 ```
 
 <h2 id="event">How To Create a Type Safe Event?</h2>
@@ -77,14 +74,14 @@ const userCreatedBeforeHook = (ctx) => {
 Same as how you create a type safe action, you can also create a type safe event by using by using the `satisfies Event` keyword.
 
 ```ts
-const onUserCreated = {
+const onUserCreated = BlazeCreator.event({
   // Add this to auto validate your Internal API call through context API
   // Must be a `zod` object from `@busy-hour/blaze`
   validator: null,
   async handler(ctx) {
     // Do something
   }
-} satisfies Event
+})
 ```
 
 <h2 id="action-event">How To Create a Type Safe Action/Event Call?</h2>
