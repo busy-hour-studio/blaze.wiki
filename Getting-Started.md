@@ -43,19 +43,19 @@ bun add @busy-hour/blaze
 
 In Blaze, there are two listeners can be created in your service. The first one is `actions` and the second one is `events`. The `actions` listener can be used to contains all the `action` that can happen when a user do a `REST API` call or when there is a communication between services. The `events` listeners can be used to contains an `event` that can be trigger when there is an `action` that happens in the `actions` listener or when there is another `event` that are running. Event are meant to be a "fire and forget" type of event and do not return any value.
 
-To create your own service, you can start by importing the `Service` interface from the `@busy-hour/blaze` package.
+To create your own service, you can start by importing the `Service` interface or using the `BlazeCreator.service` from the `@busy-hour/blaze` package.
 
 ```ts title="user.ts"
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // ...
   },
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
@@ -66,9 +66,9 @@ In-case of you want to use custom name, prefixes, or versioning for your service
 
 
 ```ts title="user.ts"
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const service = {
+const service = BlazeCreator.service({
   version: 2, // will add v2 at the start of the name of the service, `v2.` for BlazeContext call and `v2/` for REST API
   prefix: 'api', // will add api at the start of the name of the service, `api.` for BlazeContext call and `api/` for REST API
   name: 'users', // will add users at the end of the name of the service
@@ -78,7 +78,7 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
@@ -90,9 +90,9 @@ From the example above, you just create service for `users` service with version
 To create your own action, you can start by adding a function to the `actions` property of your service definition or you can create an `action` outside of the service definition.
 
 ```ts title="user.ts"
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // Create user Action
     create: {
@@ -105,7 +105,7 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
@@ -113,22 +113,22 @@ export default service;
 ```ts
 // user.create.ts
 
-import type { Action } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 
 // user.ts
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 import createUser from './user.create'
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // Create user Action
     create: createUser
@@ -136,7 +136,7 @@ const service = {
   events: {
     // ...
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
@@ -153,26 +153,26 @@ To create your own event, you can start by adding a function to the `events` pro
 ```ts
 // user.log.event.ts
 
-import type { Event } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const logUserCreation = {
+const logUserCreation = BlazeCreator.event({
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Event;
+});
 
 // user.ts
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 import logUserCreation from './user.log.event'
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // ...
   },
   events: {
     logUserCreation
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
