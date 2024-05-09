@@ -19,28 +19,28 @@ To create your own event, you can start by adding a function to the `events` pro
 ```ts
 // user.log.event.ts
 
-import type { Event } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 
-const logUserCreation = {
+const logUserCreation = BlazeCreator.event({
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Event;
+});
 
 export default logUserCreation;
 
 // user.ts
-import type { Service } from "@busy-hour/blaze";
+import { BlazeCreator } from "@busy-hour/blaze";
 import logUserCreation from './user.log.event'
 
-const service = {
+const service = BlazeCreator.service({
   actions: {
     // ...
   },
   events: {
     logUserCreation
   },
-} as const satisfies Service;
+});
 
 export default service;
 ```
