@@ -18,21 +18,21 @@ An event driven framework for 🔥 Hono.js
 To create validator for your Action/REST API Call, you can create by using `BlazeCreator.action.validator`/`BlazeCreator.event.validator` functions or use the `satisfies ActionValidator` keyword.
 
 ```ts
-import { z, Action, ActionValidator } from '@busy-hour/blaze';
+import { z, BlazeCreator } from '@busy-hour/blaze';
 
-const createUserValidator = {
+const createUserValidator = BlazeCreator.action.validator({
   body: z.object({
      // your validation in here
   }),
-} satisfies ActionValidator;
+});
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   validator: createUserValidator,
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 
@@ -43,9 +43,9 @@ export default createUser;
 To create an OpenAPI Spec for your REST API, you can create the `openapi` spec information by using `BlazeCreator.action.openapi` function or `satisfies ActionOpenAPI` keyword.
 
 ```ts
-import { z, Action, ActionOpenAPI, ActionValidator } from '@busy-hour/blaze';
+import { z, BlazeCreator } from '@busy-hour/blaze';
 
-const userOpenApi = {
+const userOpenApi = BlazeCreator.action.openapi({
   body: {
     type: 'application/json',
     description: 'Create a new user',
@@ -59,22 +59,22 @@ const userOpenApi = {
       description: 'Bad Request',
     },
   },
-} satisfies ActionOpenAPI;
+});
 
-const createUserValidator = {
+const createUserValidator = BlazeCreator.action.validator({
   body: z.object({
      // your validation in here
   }),
-} satisfies ActionValidator;
+});
 
-const createUser = {
+const createUser = BlazeCreator.action({
   rest: 'POST /',
   openapi: userOpenApi,
   validator: createUserValidator,
   async handler(ctx) {
     // Do something about user request
   }
-} satisfies Action;
+});
 
 export default createUser;
 ```
