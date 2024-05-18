@@ -30,6 +30,8 @@ app.router.use(cors())
 
 ```
 
+In Blaze version 4.x.x, we will expose some of the `hono` middleware so you can import it directly from `blaze` and use it on the service `middlewares` properties.
+
 <h2 id="how-to-call">How To Make a Call Between Action/Event?</h2>
 
 To make a call between action/events, you can use the `call` functions to call an action or the `event` functions that to call an event that the `BlazeContext` provide.
