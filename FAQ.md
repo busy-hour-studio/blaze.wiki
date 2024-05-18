@@ -5,8 +5,8 @@ An event driven framework for 🔥 Hono.js
 
 <h2 id="table">Table of Contents</h2>
 
-- <a href="how-to-start">How To Start My Backend Server?</a>
-- <a href="how-to-cors">How To Disable CORS?</a>
+- <a href="#how-to-start">How To Start My Backend Server?</a>
+- <a href="#how-to-cors">How To Disable CORS?</a>
 - <a href="#how-to-call">How To Make a Call Between Action/Event?</a>
 - <a href="#how-to-diff">How To Differentiate a Call Is a REST or Not?</a>
 - <a href="#how-to-set">How To Set Request Body, Params, and Header In a Call or Event?</a>
