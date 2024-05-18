@@ -18,7 +18,7 @@ To start your backend server, you can read more the detail in our [Getting Start
 
 <h2 id="how-to-cors">How To Disable CORS?</h2>
 
-By design, `Blaze` are runs on top of `Hono` which means `hono/cors` can be used to prevent the CORS issues.
+By design, `Blaze` are runs on top of `Hono` which means `hono/cors` and any other `hono` middlewares can be used on `Blaze`.
 
 ```ts
 import { Blaze } from '@busy-hour/blaze'
@@ -30,7 +30,33 @@ app.router.use(cors())
 
 ```
 
-In Blaze version 4.x.x, we will expose some of the `hono` middleware so you can import it directly from `blaze` and use it on the service `middlewares` properties.
+In Blaze version 3.2.x, we already expose some of the `hono` middleware and helper so you can import it directly from `blaze` and use it on the service `middlewares` properties.
+
+- CORS
+
+```ts
+import { Blaze } from '@busy-hour/blaze'
+import { cors } from '@busy-hour/cors'
+
+const app = new Blaze({
+  middlewares: [['ALL', cors()]],
+  path: ...,
+})
+
+```
+
+- Body Limit
+
+```ts
+import { Blaze } from '@busy-hour/blaze'
+import { bodyLimit } from '@busy-hour/body-limit'
+
+const app = new Blaze({
+  middlewares: [['ALL', bodyLimit({ size: 100 * 1024 })]],
+  path: ...,
+})
+
+```
 
 <h2 id="how-to-call">How To Make a Call Between Action/Event?</h2>
 
