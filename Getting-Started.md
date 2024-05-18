@@ -10,6 +10,7 @@ An event driven framework for 🔥 Hono.js
 - <a href="#action">How To Create My Own Action?</a>
 - <a href="#event">How To Create My Own Event?</a>
 - <a href="#start">How To Start My Backend Server?</a>
+- <a href="#cors">How To Disable CORS?</a>
 
 <h2 id="install">How To Add Blaze To My Project?</h2>
 
@@ -261,3 +262,20 @@ router.serve(3000, (info) => {
   console.log(info)
 )
 ```
+
+<h2 id="cors">How To Disable CORS?</a>
+
+To disable CORS in your projects, you can start by importing `cors` from `@busy-hour/blaze/cors` and add it to your `app` middlewares properties or your `services`/`actions` middlewares properties.
+
+```ts
+import { Blaze } from '@busy-hour/blaze'
+import { cors } from '@busy-hour/cors'
+
+const app = new Blaze({
+  middlewares: [['ALL', cors()]],
+  path: ...,
+})
+```
+
+Read more:
+- [Disable CORS/Middlewares](https://github.com/Busy-Hour-Studio/blaze/wiki/FAQ#how-to-cors)
