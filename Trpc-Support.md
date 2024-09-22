@@ -8,7 +8,7 @@ An event driven framework for 🔥 Hono.js
 - <a href="#started">Getting Started</a>
 - <a href="#enabling">How To Convert Action/REST API to TRPC Automatically?</a>
 - <a href="#trpc-server">How To Start The TRPC Server?</a>
-- <a href="#type-safe">How To Get a Type-Safety TRPC?</a>
+- <a href="#type-safe">How To Get a Type Safe TRPC?</a>
 
 <h2 id="started">Getting Started</h2>
 
@@ -63,6 +63,6 @@ app.trpc('/trpc/*', {
 
 For more details how to set it up, please refer it on our [examples](https://github.com/Busy-Hour-Studio/blaze/blob/4.x.x-rc/example/index.ts).
 
-<h2 id="type-safe">How To Get a Type-Safety TRPC?</h2>
+<h2 id="type-safe">How To Get a Type Safe TRPC?</h2>
 
-To allow a full Type-Safety support on the TRPC actions/procedures, please install `@busy-hour/blaze-types` with at least version 0.2.0 (`npm install @busy-hour/blaze-types@latest`) and please refer on how to use it on our [examples](https://github.com/Busy-Hour-Studio/blaze/blob/4.x.x-rc/example/index.ts).
+To allow a full Type Safe support on the TRPC actions/procedures, please install `@busy-hour/blaze-types` with at least version 0.2.0 (`npm install @busy-hour/blaze-types@latest`) and please refer on how to use it on our [examples](https://github.com/Busy-Hour-Studio/blaze/blob/4.x.x-rc/example/index.ts).
