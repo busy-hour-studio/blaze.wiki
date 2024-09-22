@@ -7,7 +7,8 @@ An event driven framework for 🔥 Hono.js
 
 - <a href="#started">Getting Started</a>
 - <a href="#enabling">How To Convert Action/REST API to TRPC Automatically?</a>
-- <a href="type-safe">How To Get a Type-Safety TRPC?</a>
+- <a href="#trpc-server">How To Start The TRPC Server?</a>
+- <a href="#type-safe">How To Get a Type-Safety TRPC?</a>
 
 <h2 id="started">Getting Started</h2>
 
@@ -38,6 +39,29 @@ const createUser = BlazeCreator.action({
 export default createUser;
 
 ```
+
+<h2 id="trpc-server">How To Start The TRPC Server?</h2>
+
+To start the trpc server with `Blaze` you start it by calling the `trpc` functions from the `Blaze` instance and pass all the necessary arguments.
+
+```ts
+const app = new Blaze();
+
+// By awaiting all the service to be loaded, we can make sure all
+// of our service actions that we need to convert to TRPC procedure are ready
+await app.load({
+  path: servicePath,
+  autoStart: true,
+  middlewares: [['ALL', cors()]],
+});
+
+app.trpc('/trpc/*', {
+  middlewares: [cors()], // Pass the cors middleware in here to prevent the CORS error
+});
+
+```
+
+For more details how to set it up, please refer it on our [examples](https://github.com/Busy-Hour-Studio/blaze/blob/4.x.x-rc/example/index.ts).
 
 <h2 id="type-safe">How To Get a Type-Safety TRPC?</h2>
 
