@@ -60,13 +60,12 @@ Please keep in mind that when you want to load the service, you just need to pas
 import path from 'node:path'
 import { initializeServices, Blaze } from '@busy-hour/blaze`
 
-const router = new Blaze()
-
 const rootPath = path.resolve(__dirname, '..')
 const servicePath = path.resolve(rootPath, 'test/services')
 
-initializeServices({
- app: router, // The Blaze instance
+const router = new Blaze({
  path: servicePath, // The path of the service that need to be loaded
+ autoStart: true, // Call onStarted on every loaded service when all the services loaded
 })
+
 ```
