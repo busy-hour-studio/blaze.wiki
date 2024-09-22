@@ -193,13 +193,13 @@ import { Blaze } from '@busy-hour/blaze'
 After you import `Blaze`, you can continue by creating the `Blaze` instance.
 
 ```ts
-const router = new Blaze()
+const app = new Blaze()
 ```
 
 After `Blaze` instance are created, now you can load your services by using `load` function and pass the `path` of the your services in the path property.
 
 ```ts
-router.load({
+app.load({
   path: path.resolve('./services')
 })
 ```
@@ -207,7 +207,7 @@ router.load({
 You can also pass `autoStart: true` when loading your services so it will trigger the `onStart` service event automatically.
 
 ```ts
-router.load({
+app.load({
   autoStart: true,
   path: path.resolve('./services')
 })
@@ -220,13 +220,13 @@ To start the backend server, you must install `@hono/node-server` first if you a
 // If you using Node
 
 // The second param only available on node
-router.serve(3000, (info) => {
+app.serve(3000, (info) => {
   console.log(info)
 )
 
 // Or if you use Bun
 
-export default router.serve(3000)
+export default app.serve(3000)
 ```
 
 In the end, your code to load and start the server should be like this:
@@ -235,14 +235,14 @@ In the end, your code to load and start the server should be like this:
 import path from 'node:path'
 import { Blaze } from '@busy-hour/blaze'
 
-const router = new Blaze({})
+const app = new Blaze({})
 
-router.load({
+app.load({
   autoStart: true,
   path: path.resolve('./services')
 })
 
-router.serve(3000, (info) => {
+app.serve(3000, (info) => {
   console.log(info)
 )
 ```
@@ -253,12 +253,12 @@ If you want to load your services immediately on `Blaze` instance creation, you 
 import path from 'node:path'
 import { Blaze } from '@busy-hour/blaze'
 
-const router = new Blaze({
+const app = new Blaze({
   autoStart: true,
   path: path.resolve('./services')
 })
 
-router.serve(3000, (info) => {
+app.serve(3000, (info) => {
   console.log(info)
 )
 ```
