@@ -4,6 +4,6 @@
 - [Action Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Action-Handler)
 - [Event Handler](https://github.com/Busy-Hour-Studio/blaze/wiki/Event-Handler)
 - [OpenAPI Documentation](https://github.com/Busy-Hour-Studio/blaze/wiki/OpenAPI-Documentation)
-- [Trpc Support](https://github.com/Busy-Hour-Studio/blaze/wiki/Trpc Support)
+- [Trpc Support](https://github.com/Busy-Hour-Studio/blaze/wiki/Trpc-Support)
 - [Type Safe](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe)
 - [FAQ](https://github.com/Busy-Hour-Studio/blaze/wiki/FAQ)
