@@ -7,3 +7,4 @@
 - [Trpc Support](https://github.com/Busy-Hour-Studio/blaze/wiki/Trpc-Support)
 - [Type Safe](https://github.com/Busy-Hour-Studio/blaze/wiki/Type-Safe)
 - [FAQ](https://github.com/Busy-Hour-Studio/blaze/wiki/FAQ)
+- [Benchmarks](https://github.com/busy-hour-studio/blaze/wiki/Benchmarks)
